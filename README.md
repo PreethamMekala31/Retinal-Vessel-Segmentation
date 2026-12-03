@@ -95,14 +95,12 @@ The deployed TransUNet demonstration is evaluated separately from the proposed G
 
 ## Repository Structure
 
-```text
-Retinal-Vessel-Segmentation/
-├── DRIVE_HybridTransUNet_GNN_V4 (1).ipynb
-├── STARE_HybridTransUNet_GNN_GH.ipynb
-├── Nikhil_Tummala_Project.ipynb
-├── README.md
-└── .gitignore
-```
+| Notebook | Description |
+|---|---|
+| [DRIVE_Feature_Fusion.ipynb](DRIVE_Feature_Fusion.ipynb) | CNN–Transformer–GNN feature fusion on DRIVE |
+| [STARE_Feature_Fusion.ipynb](STARE_Feature_Fusion.ipynb) | CNN–Transformer–GNN feature fusion on STARE |
+| [Vessel_Graph_Refinement.ipynb](Vessel_Graph_Refinement.ipynb) | Vessel-graph construction and GNN refinement |
+
 
 ## Getting Started
 
