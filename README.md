@@ -1,26 +1,160 @@
-# Retinal Blood Vessel Segmentation
+# GTR: Graph-Transformer Learning for Retinal Vessel Segmentation
+
+**Vision-Transformer with Graph Learning for Medical Segmentation**
+
+DSA 4920 – Senior Project  
+University of Central Missouri | Fall 2026
 
 ## Project Overview
-This project explores retinal blood vessel segmentation using a hybrid deep learning model that combines Transformer U-Net and Graph Neural Networks (GNN).
+
+This research explores retinal blood vessel segmentation using a hybrid deep learning framework that combines Convolutional Neural Networks (CNNs), Vision Transformers, and Graph Neural Networks (GNNs).
+
+The objective is to improve vessel segmentation while preserving thin blood vessels, branching points, and vascular connectivity.
+
+## Research Objectives
+
+- Extract local vessel features using CNNs.
+- Capture long-range spatial relationships using Transformers.
+- Investigate vessel connectivity using Graph Neural Networks.
+- Evaluate segmentation performance across retinal imaging datasets.
+- Demonstrate retinal vessel segmentation through a web application.
+
+## Proposed Methodology
+
+The project investigates two complementary approaches.
+
+### 1. Feature-Level Fusion (D-Fusion and S-Fusion)
+
+- CNN-based local feature extraction
+- Transformer-based global feature learning
+- Graph-based feature reasoning
+- Feature fusion and segmentation decoding
+
+### 2. Vessel-Graph Refinement (R-Graph)
+
+- Initial CNN–Transformer segmentation
+- Vessel skeletonization
+- Graph construction from vessel structures
+- GNN-based refinement of vessel predictions
 
 ## Datasets
-- DRIVE
-- STARE
 
-## Technologies
+| Dataset | Application |
+|---|---|
+| DRIVE | Retinal vessel segmentation |
+| STARE | Retinal vessel segmentation |
+| HRF | Combined dataset experiments |
+
+## Experimental Results
+
+| Model | Dataset | Dice | clDice |
+|---|---|---:|---:|
+| D-Fusion | DRIVE | 0.8143 | 0.8724 |
+| S-Fusion | STARE | 0.8227 | 0.8775 |
+| R-Graph | DRIVE | 0.7546 | 0.7714 |
+| R-Graph | STARE | 0.8272 | 0.8696 |
+| Combined Training | DRIVE, STARE, HRF | 0.8280 | — |
+
+These experiments use different evaluation protocols, including validation, internal test subsets, and leave-one-out evaluation. Therefore, the results should not be interpreted as a direct performance ranking.
+
+The STARE feature-fusion notebook also reports a Dice score of 0.8288. The difference between this value and the manuscript summary requires further verification.
+
+## RetinaSeg AI – Web Application
+
+A Flask-based web application developed to demonstrate retinal vessel segmentation.
+
+### Features
+
+- Retinal image upload
+- Blood vessel segmentation
+- Binary vessel mask visualization
+- Vessel overlay visualization
+- Probability heatmaps
+- Dice and SSIM evaluation with ground-truth masks
+- Downloadable segmentation results
+
+**Live Demo:**  
+[Launch RetinaSeg AI](https://retinal-vessel-segmentation-transunet.onrender.com/)
+
+The deployed TransUNet demonstration is evaluated separately from the proposed GTR experimental configurations.
+
+## Technologies Used
+
 - Python
 - PyTorch
-- Deep Learning
-- Transformers
+- NumPy
+- OpenCV
+- Scikit-image
+- Matplotlib
+- Vision Transformers
 - Graph Neural Networks
+- Flask
+- Google Colab
 - Jupyter Notebook
+- Render
 
-## Project Files
-- `DRIVE_HybridTransUNet_GNN_V4.ipynb` — DRIVE dataset experiment
-- `STARE_HybridTransUNet_GNN_V4.ipynb` — STARE dataset experiment
+## Repository Structure
 
-## Project Goal
-The goal is to identify blood vessels in retinal images while preserving small vessels and vessel connections.
+```text
+Retinal-Vessel-Segmentation/
+├── DRIVE_HybridTransUNet_GNN_V4 (1).ipynb
+├── STARE_HybridTransUNet_GNN_GH.ipynb
+├── Nikhil_Tummala_Project.ipynb
+├── README.md
+└── .gitignore
+```
 
-## Results
-Evaluation metrics and segmentation examples will be added after the experiments are finalized.
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/PreethamMekala31/Retinal-Vessel-Segmentation.git
+cd Retinal-Vessel-Segmentation
+```
+
+Open the corresponding notebook in Google Colab or Jupyter Notebook.
+
+1. Enable a GPU runtime.
+2. Install the dependencies specified in the notebook.
+3. Obtain the required retinal imaging dataset.
+4. Configure the dataset paths.
+5. Execute preprocessing, training, and evaluation.
+6. Save the trained model checkpoints for future inference.
+
+Pretrained checkpoints are not currently included in this repository.
+
+## Team Contributions
+
+| Team Member | Contribution |
+|---|---|
+| Preetham Mekala | Hybrid CNN–Transformer–GNN feature fusion, model training, and evaluation |
+| Nikhil Tummala | Vessel-graph construction, graph refinement, and experimental evaluation |
+| Venkat Kiriti Sodadasi | Flask web application, model integration, visualization, and deployment |
+
+## Limitations
+
+- Thin vessels and small branching structures remain challenging.
+- Graph refinement depends on the quality of initial segmentation.
+- Different evaluation protocols limit direct model comparisons.
+- Further independent validation is required.
+
+## Future Work
+
+- Improve thin-vessel detection and vascular connectivity.
+- Evaluate models under consistent experimental protocols.
+- Extend the framework to 3D OCTA imaging.
+- Improve model efficiency and deployment.
+
+## Authors
+
+- Preetham Mekala
+- Nikhil Tummala
+- Venkat Kiriti Sodadasi
+
+University of Central Missouri  
+Warrensburg, Missouri, USA
+
+## Disclaimer
+
+This project is developed for academic and research purposes. It is not intended for clinical diagnosis.
