@@ -21,6 +21,40 @@ The objective is to improve vessel segmentation while preserving thin blood vess
 
 ## Proposed Methodology
 
+### GTR Architecture Overview
+
+The GTR framework investigates two complementary approaches to retinal vessel segmentation.
+
+#### 1. Feature-Level Fusion (D-Fusion and S-Fusion)
+
+```mermaid
+flowchart TD
+    A[Retinal Fundus Image] --> B[Green Channel and CLAHE]
+    B --> C[CNN Encoder]
+    C --> D[Transformer]
+    C --> E[Feature Graph GNN]
+    D --> F[Feature Fusion]
+    E --> F
+    F --> G[Decoder]
+    G --> H[Vessel Segmentation Mask]
+```
+
+#### 2. Vessel-Graph Refinement (R-Graph)
+
+```mermaid
+flowchart TD
+    A[Retinal Fundus Image] --> B[CNN-Transformer Model]
+    B --> C[Initial Probability Map]
+    C --> D[Thresholding and Skeletonization]
+    D --> E[Vessel Graph Construction]
+    E --> F[GNN Logit Corrections]
+    C --> G[Prediction Refinement]
+    F --> G
+    G --> H[Refined Vessel Mask]
+```
+
+These diagrams represent the conceptual workflows of the two experimental configurations.
+
 The project investigates two complementary approaches.
 
 ### 1. Feature-Level Fusion (D-Fusion and S-Fusion)
