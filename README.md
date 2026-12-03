@@ -59,6 +59,39 @@ These experiments use different evaluation protocols, including validation, inte
 
 The STARE feature-fusion notebook also reports a Dice score of 0.8288. The difference between this value and the manuscript summary requires further verification.
 
+### Qualitative Segmentation Results
+
+#### DRIVE Dataset — Feature-Level Fusion
+
+![DRIVE Segmentation](figures/drive/segmentation_example.png)
+
+#### STARE Dataset — Feature-Level Fusion
+
+![STARE Segmentation](figures/stare/segmentation_example.png)
+
+#### Vessel-Graph Refinement
+
+![Graph Refinement](figures/graph_refinement/example_1.png)
+
+#### Challenging Segmentation Case
+
+![Challenging Case](figures/graph_refinement/challenging_case.png)
+
+### Training and Validation Performance
+
+| DRIVE Training Loss | STARE Training Loss |
+|---|---|
+| ![DRIVE Loss](figures/drive/training_loss.png) | ![STARE Loss](figures/stare/training_loss.png) |
+
+| DRIVE Validation Dice | STARE Validation Dice |
+|---|---|
+| ![DRIVE Dice](figures/drive/validation_dice.png) | ![STARE Dice](figures/stare/validation_dice.png) |
+
+### Graph Feature Visualization
+
+![GNN Features](figures/stare/gnn_features.png)
+
+
 ## RetinaSeg AI – Web Application
 
 A Flask-based web application developed to demonstrate retinal vessel segmentation.
